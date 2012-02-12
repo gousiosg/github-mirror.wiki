@@ -10,4 +10,4 @@ MongoDB database, retrieves the associated data and provides them in MongoDB dum
 
 All original data is copyright of its owners. 
 
-The GHTorrent project was brought to you by the [SENSE](http://istlab.dmst.aueb.gr/content/groups/g_sense-details.html) group at the Athens University of Economics and Business.
+The GHTorrent project was brought to you by the [SENSE](http://istlab.dmst.aueb.gr/content/groups/g_sense-details.html) group at the [Athens University of Economics and Business](http://www.aueb.gr).
