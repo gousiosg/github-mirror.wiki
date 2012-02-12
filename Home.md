@@ -1,4 +1,6 @@
-Welcome to the GHTorrent project, an effort to bring Github's data to the hands of the software engineering research community, without taxing Github. 
+#_GHTorrent_
+
+Welcome to the _GHTorrent_ project, an effort to bring Github's data to the hands of the software engineering research community, without taxing Github. 
 
 GHTorrent reads GitHub events from the [Github Events stream](https://api.github.com/events), stores them to a 
 MongoDB database, retrieves the associated data and provides them in MongoDB dump format over Bittorrent.
