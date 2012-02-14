@@ -1,6 +1,6 @@
    List of available torrents (Last update: 2011-09-01)
 
-   <table>
+<table>
         <tr>
           <td>Dump date</td>
           
@@ -24,5 +24,5 @@
               <td><a href="http://ikaria.dmst.aueb.gr/ghtorrent/all-dump.2011-09-01.torrent">all</a> (2491 MB)</td>
             
             </tr>
-          </table>
+</table>
 
