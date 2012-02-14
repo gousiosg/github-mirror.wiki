@@ -1,13 +1,12 @@
    List of available torrents (Last update: 2011-09-01)
 
    <table>
-
         <tr>
-          <th>Dump date</th>
+          <td>Dump date</td>
           
-            <th>all <a href="all.rss"><img width="16px" src="http://istlab.dmst.aueb.gr/~george/img/rss.png"></a></th>
+            <td>all <a href="all.rss"><img width="16px" src="http://istlab.dmst.aueb.gr/~george/img/rss.png"></a></td>
           
-            <th>commits <a href="commits.rss"><img width="16px" src="http://istlab.dmst.aueb.gr/~george/img/rss.png"></a></th>
+            <td>commits <a href="commits.rss"><img width="16px" src="http://istlab.dmst.aueb.gr/~george/img/rss.png"></a></td>
           
         </tr>
             <tr>
