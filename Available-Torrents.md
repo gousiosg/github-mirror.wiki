@@ -1,4 +1,4 @@
-List of available torrents (Last dump date: 2012-02-15)
+List of available torrents (Last dump date: 2012-02-28)
 
 <table>
 <tr>
@@ -101,6 +101,18 @@ List of available torrents (Last dump date: 2012-02-15)
 </td>
 <td>
 <a href="http://ikaria.dmst.aueb.gr/ghtorrent/watched-dump.2012-02-15.torrent">watched</a> (218 MB)
+</td>
+</tr>
+<tr>
+<td>2012-02-28</td>
+<td>
+<a href="http://ikaria.dmst.aueb.gr/ghtorrent/commits-dump.2012-02-28.torrent">commits</a> (1377 MB)
+</td>
+<td>
+<a href="http://ikaria.dmst.aueb.gr/ghtorrent/events-dump.2012-02-28.torrent">events</a> (365 MB)
+</td>
+<td>
+<a href="http://ikaria.dmst.aueb.gr/ghtorrent/watched-dump.2012-02-28.torrent">watched</a> (529 MB)
 </td>
 </tr>
 </table>
