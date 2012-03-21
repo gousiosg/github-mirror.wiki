@@ -7,7 +7,6 @@ MongoDB database, retrieves the associated data and provides them in MongoDB dum
 
 * See a list of [[Available Torrents]]
 * [[Retrieving the data]]
-* [[Using the data]]
 * [[Helping]] expand the dataset
 
 All original data is copyright of its owners. 
