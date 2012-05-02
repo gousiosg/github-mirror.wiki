@@ -49,31 +49,27 @@ the code, we use the `supervise` program (from
 D.J. Bernstein's `daemontools` package) which monitors processes and
 restarts them in case of errors.
 
-1. Install the necessary dependencies
-
+* Install the necessary dependencies
 ```bash
 apt-get update
 apt-get -y install ruby rubygems git daemontools screen sudo
 ```
-
-2. Add a user for the mirroring operations.
+* Add a user for the mirroring operations.
 
 ```bash
 adduser github
 ```
-3. Install the necessary Ruby libraries
+* Install the necessary Ruby libraries
 
 ```bash
 gem install amqp mongo json bson_ext
 ```
-
-4. Checkout the code from Github (as `github` user)
+* Checkout the code from Github (as `github` user)
 
 ```bash
 git clone git://github.com/gousiosg/github-mirror.git
 ```
-
-5. Select whether the node will be a data retrieval or event mirror node
+* Select whether the node will be a data retrieval or event mirror node
 and setup process supervision:
 
 ``` bash
@@ -83,15 +79,13 @@ ln -s github-mirror/mirror_events.rb github-mirror/run
 
 ln -s github-mirror/data_retrieval.rb github-mirror/run
 ```
-
-6. Use the `config.yaml` file to configure the mirroring tools with the
+* Use the `config.yaml` file to configure the mirroring tools with the
 locations of the MongoDB and RabbitMQ.
 
-7. Start mirroring
+* Start mirroring
 
 ```
 supervise github-mirror
-
 ```
 
 To keep the mirroring session open on terminal disconnects, use `screen` or
