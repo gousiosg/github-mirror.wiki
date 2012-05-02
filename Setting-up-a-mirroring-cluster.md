@@ -50,6 +50,7 @@ D.J. Bernstein's `daemontools` package) which monitors processes and
 restarts them in case of errors.
 
 * Install the necessary dependencies
+
 ```bash
 apt-get update
 apt-get -y install ruby rubygems git daemontools screen sudo
