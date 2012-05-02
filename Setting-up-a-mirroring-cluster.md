@@ -81,7 +81,21 @@ ln -s github-mirror/mirror_events.rb github-mirror/run
 ln -s github-mirror/data_retrieval.rb github-mirror/run
 ```
 * Use the `config.yaml` file to configure the mirroring tools with the
-locations of the MongoDB and RabbitMQ.
+locations of the MongoDB and RabbitMQ. If MongoDB and/or RabbitMQ hosts
+run in a separate network from the host you are currently configuring
+(or even on the same network, since MongoDB does not provide for SSL
+encrypted sockets), you can use `ssh` port forwarding to setup a secure
+channel between the local machine and the MongoDB/RabbitMQ host(s). To
+do so, create a `github` user on the machine where MongoDB/RabbitMQ runs
+and do the following:
+
+```bash
+ssh -fN -L 5672:rabbithost:5672  github@rabbithost ls
+ssh -fN -L 27017:mongohost:27017 github@mongohost ls
+```
+
+The created ports will not be deleted after the controlling terminal
+exits.
 
 * Start mirroring
 
@@ -91,3 +105,4 @@ supervise github-mirror
 
 To keep the mirroring session open on terminal disconnects, use `screen` or
 an equivalent program.
+
