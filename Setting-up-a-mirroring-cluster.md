@@ -1,22 +1,24 @@
 ### General information
 
-The Github API limit (currently, 5000 reqs/sec) makes it impossible to retrieve all data linked from events on a single node. For that, GHTorrent was designed to work on multiple phases in a distributed fashion. Depending on the data you want to collect, a cluster setup may be necessary. 
+The Github API limit (currently, 5000 reqs/sec) makes it impossible to retrieve all data linked from events on a single node. For that, GHTorrent was designed to work on multiple phases in a distributed fashion. Depending on the data you want to collect, a cluster setup may be necessary.
 
 A full GHTorrent cluster consists of the following types of nodes:
 
 * Event retrieval nodes: Nodes that query the public Github event API for new events. More than one instances are required to both ensure that no events are lost due to spikes in event generation and that machine or network malfunctions the event collection machine do not affect the service.
 * Linked data retrieval nodes: Retrieval of data linked by events is where the Github API is imposing the most significant restrictions.
 * MongoDB shards: A MongoDB installation can be sharded (have the data spread on multiple nodes) on a per collection basis. Sharing MongoDB helps with both distributing the storage requirements and faster querying. Sharding is transparent to the application and therefore no modification is required to GHTorrent to work with a shared MongoDB. See more on MongoDB sharding [here](http://www.mongodb.org/display/DOCS/Sharding+Introduction)
-* RabbitMQ active-active mirrors: RabbitMQ can work in cluster mode for high availability.  
+* RabbitMQ active-active mirrors: RabbitMQ can work in cluster mode for high availability.
 
 ### Recommended setup
 
 To setup a GHTorrent cluster, at least 2 nodes are required. However, the
-more the available nodes, the more data can be collected and the more 
+more the available nodes, the more data can be collected and the more
 resilient to external errors or mirroring script bugs the cluster will be.
-The following sections assume a Debian-based operating system. 
+The following sections assume a Debian-based operating system.
 
 #### Setting up software dependencies
+
+On the node
 
 To prepare MongoDB:
 
@@ -39,7 +41,58 @@ $ rabbitmq-plugins enable rabbitmq_management
 $ rabbitmqctl set_user_tags github administrator
 ```
 
-
 #### Setting up a GHTorrent node
 
+The following steps will create a new GHTorrent cluster node. To ensure
+that the mirroring operations will continue even if there are bugs in
+the code, we use the `supervise` program (from
+D.J. Bernstein's `daemontools` package) which monitors processes and
+restarts them in case of errors.
 
+1. Install the necessary dependencies
+
+```bash
+apt-get update
+apt-get -y install ruby rubygems git daemontools screen sudo
+```
+
+2. Add a user for the mirroring operations.
+
+```bash
+adduser github
+```
+3. Install the necessary Ruby libraries
+
+```bash
+gem install amqp mongo json bson_ext
+```
+
+4. Checkout the code from Github (as `github` user)
+
+```bash
+git clone git://github.com/gousiosg/github-mirror.git
+```
+
+5. Select whether the node will be a data retrieval or event mirror node
+and setup process supervision:
+
+``` bash
+ln -s github-mirror/mirror_events.rb github-mirror/run
+
+# or
+
+ln -s github-mirror/data_retrieval.rb github-mirror/run
+```
+
+6. Use the `config.yaml` file to configure the mirroring tools with the
+locations of the MongoDB and RabbitMQ.
+
+7. Start mirroring
+
+```
+supervise github-mirror
+
+```
+
+To keep the mirroring session open on terminal disconnects, use `screen` or
+an equivalent program.
