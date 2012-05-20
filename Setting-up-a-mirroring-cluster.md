@@ -7,39 +7,72 @@ A full GHTorrent cluster consists of the following types of nodes:
 * Event retrieval nodes: Nodes that query the public Github event API for new events. More than one instances are required to both ensure that no events are lost due to spikes in event generation and that machine or network malfunctions the event collection machine do not affect the service.
 * Linked data retrieval nodes: Retrieval of data linked by events is where the Github API is imposing the most significant restrictions.
 * MongoDB shards: A MongoDB installation can be sharded (have the data spread on multiple nodes) on a per collection basis. Sharing MongoDB helps with both distributing the storage requirements and faster querying. Sharding is transparent to the application and therefore no modification is required to GHTorrent to work with a shared MongoDB. See more on MongoDB sharding [here](http://www.mongodb.org/display/DOCS/Sharding+Introduction)
-* RabbitMQ active-active mirrors: RabbitMQ can work in cluster mode for high availability.
+* RabbitMQ active-active mirrors: RabbitMQ can work in cluster mode for high availability. GHTorrent will include basic support for this by reconnecting to a node from a list of active nodes.
+* MySQL nodes: MySQL can be configured with master/slave replication. As failover in such clusters is 
+automatic, GHTorrent does not include any special support, at the cost of single transaction lost (it will
+be retried as the transaction failure will trigger a requeuing of the message that initiated it).
 
 ### Recommended setup
 
-To setup a GHTorrent cluster, at least 2 nodes are required. However, the
+To setup a GHTorrent cluster, at least 2 nodes are required. With one
+node, chances are that events might be lost during periods of extreme
+Github load. The
 more the available nodes, the more data can be collected and the more
 resilient to external errors or mirroring script bugs the cluster will be.
 The following sections assume a Debian-based operating system.
 
 #### Setting up software dependencies
 
-On the node
+Debian stable's versions of RabbitMQ and MongoDB are ancient. 
+Fresh versions need to be installed from the repositories provided
+by VMWare and 10gen, respectively. The MySQL version on Debian stable
+is adequate for the purposes of GHTorrent.
 
-To prepare MongoDB:
+We describe briefly how each system can be setup. For more advanced 
+scenarios (clustering etc) please refer to each software's manual.
+
+##### MongoDB
+
+* Add MongoDB repository and install RabbitMQ v > 2.0
+
+```bash
+sudo echo "deb http://downloads-distro.mongodb.org/repo/debian-sysvinit dist 10gen" >/etc/apt/sources.list
+sudo apt-key adv --keyserver keyserver.ubuntu.com --recv 7F0CEB10
+sudo apt-get install mongodb-10gen
+```
+
+* Create a MongoDB `ghtorrent` account
 
 ```bash
 $ mongo admin
-> db.addUser('github', 'github')
+> db.addUser('ghtorrent', 'ghtorrent')
 > use github
-> db.addUser('github', 'github')
+> db.addUser('ghtorrent', 'ghtorrent')
 ```
 
-To prepare RabbitMQ:
+##### RabbitMQ:
+
+* Add RabbitMQ repository and install RabbitMQ v > 2.8
 
 ```bash
-$ rabbitmqctl add_user github
-$ rabbitmqctl set_permissions -p / github ".*" ".*" ".*"
+sudo echo "deb http://www.rabbitmq.com/debian/ testing main" > /etc/apt/sources.list
+sudo wget http://www.rabbitmq.com/rabbitmq-signing-key-public.asc; apt-key add rabbitmq-signing-key-public.asc
+apt-get install -t=testing rabbitmq-server
+```
+
+* Configure a RabbitMQ `ghtorrent` user
+
+```bash
+$ rabbitmqctl add_user ghtorrent
+$ rabbitmqctl set_permissions -p / ghtorrent ".*" ".*" ".*"
 
 # The following will enable the RabbitMQ web admin for the github user
 # Not necessary to have, but good to debug and diagnose problems
 $ rabbitmq-plugins enable rabbitmq_management
-$ rabbitmqctl set_user_tags github administrator
+$ rabbitmqctl set_user_tags ghtorrent administrator
 ```
+
+
 
 #### Setting up a GHTorrent node
 
@@ -58,30 +91,28 @@ apt-get -y install ruby rubygems git daemontools screen sudo
 * Add a user for the mirroring operations.
 
 ```bash
-adduser github
+adduser ghtorrent
 ```
-* Install the necessary Ruby libraries
+* Install `ghtorrent`
 
 ```bash
-gem install amqp mongo json bson_ext
+sudo gem install ghtorrent
 ```
-* Checkout the code from Github (as `github` user)
 
-```bash
-git clone git://github.com/gousiosg/github-mirror.git
-```
 * Select whether the node will be a data retrieval or event mirror node
 and setup process supervision:
 
 ``` bash
-ln -s github-mirror/mirror_events.rb github-mirror/run
+mkdir ghtorrent
+
+ln -s /var/lib/gems/1.8/bin/ght-mirror-events ghtorrent/run
 
 # or
 
-ln -s github-mirror/data_retrieval.rb github-mirror/run
+ln -s /var/lib/gems/1.8/bin/ght-data-retrieval ghtorrent/run
 ```
 * Use the `config.yaml` file to configure the mirroring tools with the
-locations of the MongoDB and RabbitMQ. If MongoDB and/or RabbitMQ hosts
+connection details for MongoDB and RabbitMQ. If MongoDB and/or RabbitMQ hosts
 run in a separate network from the host you are currently configuring
 (or even on the same network, since MongoDB does not provide for SSL
 encrypted sockets), you can use `ssh` port forwarding to setup a secure
@@ -90,8 +121,8 @@ do so, create a `github` user on the machine where MongoDB/RabbitMQ runs
 and do the following:
 
 ```bash
-ssh -fN -L 5672:rabbithost:5672  github@rabbithost ls
-ssh -fN -L 27017:mongohost:27017 github@mongohost ls
+ssh -fN -L 5672:rabbithost:5672  ghtorrent@rabbithost ls
+ssh -fN -L 27017:mongohost:27017 ghtorrent@mongohost ls
 ```
 
 The created ports will not be deleted after the controlling terminal
@@ -100,9 +131,8 @@ exits.
 * Start mirroring
 
 ```
-supervise github-mirror
+supervise ghtorrent
 ```
 
 To keep the mirroring session open on terminal disconnects, use `screen` or
 an equivalent program.
-
