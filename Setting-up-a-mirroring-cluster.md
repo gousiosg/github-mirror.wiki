@@ -33,7 +33,7 @@ scenarios (clustering etc) please refer to each software's manual.
 
 ##### MongoDB
 
-* Add MongoDB repository and install RabbitMQ v > 2.0
+* Add MongoDB repository and install MongoDB v > 2.0
 
 ```bash
 sudo echo "deb http://downloads-distro.mongodb.org/repo/debian-sysvinit dist 10gen" >/etc/apt/sources.list
@@ -50,7 +50,7 @@ $ mongo admin
 > db.addUser('ghtorrent', 'ghtorrent')
 ```
 
-##### RabbitMQ:
+##### RabbitMQ
 
 * Add RabbitMQ repository and install RabbitMQ v > 2.8
 
@@ -58,6 +58,18 @@ $ mongo admin
 sudo echo "deb http://www.rabbitmq.com/debian/ testing main" > /etc/apt/sources.list
 sudo wget http://www.rabbitmq.com/rabbitmq-signing-key-public.asc; apt-key add rabbitmq-signing-key-public.asc
 apt-get install -t=testing rabbitmq-server
+```
+
+##### MySQL
+
+* Create a MySQL `ghtorrent` account with localhost access
+
+```mysql
+mysql -u root -p
+mysql> create user 'ghtorrent'@'localhost' identified by 'ghtorrent';
+mysql> create database ghtorrent;
+mysql> GRANT ALL PRIVILEGES ON ghtorrent.* to ghtorrent@'localhost';
+mysql> flush privileges;
 ```
 
 * Configure a RabbitMQ `ghtorrent` user
