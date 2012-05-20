@@ -1,4 +1,4 @@
-List of available torrents (Last dump date: 2012-02-28)
+List of available torrents (Last dump date: 2012-05-15)
 
 <table>
 <tr>
@@ -113,6 +113,78 @@ List of available torrents (Last dump date: 2012-02-28)
 </td>
 <td>
 <a href="http://ikaria.dmst.aueb.gr/ghtorrent/watched-dump.2012-02-28.torrent">watched</a> (529 MB)
+</td>
+</tr>
+<tr>
+<td>2012-03-14</td>
+<td>
+<a href="http://ikaria.dmst.aueb.gr/ghtorrent/commits-dump.2012-03-14.torrent">commits</a> (62 MB)
+</td>
+<td>
+---
+</td>
+<td>
+<a href="http://ikaria.dmst.aueb.gr/ghtorrent/watched-dump.2012-03-14.torrent">watched</a> (25 MB)
+</td>
+</tr>
+<tr>
+<td>2012-03-15</td>
+<td>
+<a href="http://ikaria.dmst.aueb.gr/ghtorrent/commits-dump.2012-03-15.torrent">commits</a> (181 MB)
+</td>
+<td>
+<a href="http://ikaria.dmst.aueb.gr/ghtorrent/events-dump.2012-03-15.torrent">events</a> (46 MB)
+</td>
+<td>
+---
+</td>
+</tr>
+<tr>
+<td>2012-03-31</td>
+<td>
+<a href="http://ikaria.dmst.aueb.gr/ghtorrent/commits-dump.2012-03-31.torrent">commits</a> (1800 MB)
+</td>
+<td>
+<a href="http://ikaria.dmst.aueb.gr/ghtorrent/events-dump.2012-03-31.torrent">events</a> (522 MB)
+</td>
+<td>
+---
+</td>
+</tr>
+<tr>
+<td>2012-04-15</td>
+<td>
+<a href="http://ikaria.dmst.aueb.gr/ghtorrent/commits-dump.2012-04-15.torrent">commits</a> (1085 MB)
+</td>
+<td>
+<a href="http://ikaria.dmst.aueb.gr/ghtorrent/events-dump.2012-04-15.torrent">events</a> (451 MB)
+</td>
+<td>
+---
+</td>
+</tr>
+<tr>
+<td>2012-04-30</td>
+<td>
+<a href="http://ikaria.dmst.aueb.gr/ghtorrent/commits-dump.2012-04-30.torrent">commits</a> (969 MB)
+</td>
+<td>
+<a href="http://ikaria.dmst.aueb.gr/ghtorrent/events-dump.2012-04-30.torrent">events</a> (480 MB)
+</td>
+<td>
+---
+</td>
+</tr>
+<tr>
+<td>2012-05-15</td>
+<td>
+<a href="http://ikaria.dmst.aueb.gr/ghtorrent/commits-dump.2012-05-15.torrent">commits</a> (920 MB)
+</td>
+<td>
+<a href="http://ikaria.dmst.aueb.gr/ghtorrent/events-dump.2012-05-15.torrent">events</a> (501 MB)
+</td>
+<td>
+---
 </td>
 </tr>
 </table>
