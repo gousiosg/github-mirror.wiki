@@ -118,7 +118,7 @@ List of available torrents (Last dump date: 2012-05-15)
 <tr>
 <td>2012-03-14</td>
 <td>
-<a href="http://ikaria.dmst.aueb.gr/ghtorrent/commits-dump.2012-03-14.torrent">commits</a> (62 MB)
+---
 </td>
 <td>
 ---
