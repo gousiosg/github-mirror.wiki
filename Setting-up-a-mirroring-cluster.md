@@ -60,18 +60,6 @@ sudo wget http://www.rabbitmq.com/rabbitmq-signing-key-public.asc; apt-key add r
 apt-get install -t=testing rabbitmq-server
 ```
 
-##### MySQL
-
-* Create a MySQL `ghtorrent` account with localhost access
-
-```mysql
-mysql -u root -p
-mysql> create user 'ghtorrent'@'localhost' identified by 'ghtorrent';
-mysql> create database ghtorrent;
-mysql> GRANT ALL PRIVILEGES ON ghtorrent.* to ghtorrent@'localhost';
-mysql> flush privileges;
-```
-
 * Configure a RabbitMQ `ghtorrent` user
 
 ```bash
@@ -84,7 +72,17 @@ $ rabbitmq-plugins enable rabbitmq_management
 $ rabbitmqctl set_user_tags ghtorrent administrator
 ```
 
+##### MySQL
 
+* Create a MySQL `ghtorrent` account with localhost access
+
+```mysql
+mysql -u root -p
+mysql> create user 'ghtorrent'@'localhost' identified by 'ghtorrent';
+mysql> create database ghtorrent;
+mysql> GRANT ALL PRIVILEGES ON ghtorrent.* to ghtorrent@'localhost';
+mysql> flush privileges;
+```
 
 #### Setting up a GHTorrent node
 
