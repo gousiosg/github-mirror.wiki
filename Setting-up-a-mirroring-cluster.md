@@ -121,10 +121,10 @@ ln -s /var/lib/gems/1.8/bin/ght-mirror-events ghtorrent/run
 
 ln -s /var/lib/gems/1.8/bin/ght-data-retrieval ghtorrent/run
 ```
-* Copy the contents of the config.yaml.tmpl 
+* Copy the contents of the
  [config.yaml.tmpl](https://github.com/gousiosg/github-mirror/blob/master/config.yaml.tmpl)
-file to a file (e.g. `config.yaml`). Configure the mirroring tools with the connection 
-details for MongoDB and RabbitMQ. You can pass the created file as input to 
+file to a new file (e.g. `config.yaml`). Configure the connection 
+details for MongoDB and RabbitMQ. You can pass the configuration file as input to 
 either script with the `-c` option.
 
 * If MongoDB and/or RabbitMQ hosts
