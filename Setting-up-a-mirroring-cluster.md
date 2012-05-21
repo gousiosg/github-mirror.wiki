@@ -63,7 +63,7 @@ apt-get install -t=testing rabbitmq-server
 * Configure a RabbitMQ `ghtorrent` user
 
 ```bash
-$ rabbitmqctl add_user ghtorrent YOUR_PASSWORD
+$ rabbitmqctl add_user ghtorrent ghtorrent
 $ rabbitmqctl set_permissions -p / ghtorrent ".*" ".*" ".*"
 
 # The following will enable the RabbitMQ web admin for the github user
