@@ -121,8 +121,13 @@ ln -s /var/lib/gems/1.8/bin/ght-mirror-events ghtorrent/run
 
 ln -s /var/lib/gems/1.8/bin/ght-data-retrieval ghtorrent/run
 ```
-* Use the `config.yaml` file to configure the mirroring tools with the
-connection details for MongoDB and RabbitMQ. If MongoDB and/or RabbitMQ hosts
+* Copy the contents of the config.yaml.tmpl 
+ [config.yaml.tmpl](https://github.com/gousiosg/github-mirror/blob/master/config.yaml.tmpl)
+file to a file (e.g. `config.yaml`). Configure the mirroring tools with the connection 
+details for MongoDB and RabbitMQ. You can pass the created file as input to 
+either script with the `-c` option.
+
+* If MongoDB and/or RabbitMQ hosts
 run in a separate network from the host you are currently configuring
 (or even on the same network, since MongoDB does not provide for SSL
 encrypted sockets), you can use `ssh` port forwarding to setup a secure
