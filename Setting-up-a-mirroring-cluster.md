@@ -186,7 +186,7 @@ directory in the top-level directory, create a small script required for
 process supervision and then starting the mirroring process.
 
 ```
-#!/bin/bash
+#!/usr/bin/env bash
 
 config=/home/gousiosg/config.yaml
 mirror=/home/gousiosg/github-mirror
