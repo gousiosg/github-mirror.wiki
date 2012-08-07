@@ -13,6 +13,7 @@ All original data is copyright of its owners.
 
 The GHTorrent project is brought to you by the [SENSE](http://istlab.dmst.aueb.gr/content/groups/g_sense-details.html) group at the [Athens University of Economics and Business](http://www.aueb.gr) and
 the [SERG](http://swerl.tudelft.nl/bin/view/Main/WebHome) group at the [Technical University of Delft](http://www.tudelft.nl).
-If you use the dataset for research, please provide a reference to the following work:
+
+If you use the dataset or the provided tools for research, please provide a reference to the following work:
 
 > Georgios Gousios and Diomidis Spinellis, "GHTorrent: GitHub’s data from a firehose," in _MSR '12: Proceedings of the 9th Working Conference on Mining Software Repositories_, June 2–3, 2012. Zurich, Switzerland.
