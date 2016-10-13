@@ -175,11 +175,6 @@ above. Then:
 * Create a file named `ips.txt` listing the configured IP addresses, one
 per line. Be careful to list the addresses themselves, not the host names.
 
-* Create a directory that will host the GHTorrent's request cache.
-Configure this location in the `config.yaml` file. All running
-`ght-data-retrieval` instances can share the same cache location, so there
-is no need to separate those.
-
 * Set the config file and top level directory paths in the following
 script and run it. What the script does for each IP address is to create a
 directory in the top-level directory, create a small script required for
